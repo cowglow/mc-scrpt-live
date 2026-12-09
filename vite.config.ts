@@ -1,6 +1,7 @@
 import devtoolsJson from "vite-plugin-devtools-json";
 import { defineConfig } from "vitest/config";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { enhancedImages } from "@sveltejs/enhanced-img";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
@@ -9,7 +10,7 @@ const dirname =
 	typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-	plugins: [sveltekit(), devtoolsJson()],
+	plugins: [enhancedImages(), sveltekit(), devtoolsJson()],
 	optimizeDeps: {
 		include: ["storybook/test"]
 	},

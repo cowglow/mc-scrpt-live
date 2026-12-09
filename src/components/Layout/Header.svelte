@@ -10,6 +10,15 @@
 </script>
 
 <header class={clampHeader ? "clipHeader" : ""}>
+	{#if !clampHeader}
+		<enhanced:img
+			src="./mc-scrpt-background.png"
+			alt=""
+			class="header-background"
+			sizes="(min-width: 1024px) 100vw, 150vw"
+			fetchpriority="high"
+		/>
+	{/if}
 	<div id="nav-bar-wrapper">
 		<div id="nav-bar">
 			<Branding pageTitle={!clampHeader} />
@@ -26,21 +35,25 @@
 	header {
 		width: 100%;
 		height: calc(42vh);
-		background-position: top;
-		background-repeat: no-repeat;
-		background-size: cover;
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-content: center;
 		background-color: black;
 		align-items: baseline;
-		background-image: url("/images/mc-scrpt-background.png");
+	}
+
+	.header-background {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
 	}
 
 	.clipHeader {
 		height: 90px; /* Adjust this value as needed */
-		background-position: center;
-		background-image: unset;
 	}
 
 	#nav-bar-wrapper {
@@ -76,7 +89,10 @@
 	@media only screen and (min-width: 1024px) {
 		header {
 			height: calc(81vh);
-			background-position: center;
+		}
+
+		.header-background {
+			object-position: center;
 		}
 	}
 </style>

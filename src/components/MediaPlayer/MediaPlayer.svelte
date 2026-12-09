@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount } from "svelte";
 	import SectionLabel from "$components/Layout/SectionLabel.svelte";
-	import GdprBanner from "$components/MediaPlayer/GDPR-YouTube-Playlist.png";
 	import { YOUTUBE_LOCALSTORAGE_KEY } from "$lib/constants";
 
 	let consent = false;
@@ -29,7 +28,12 @@
 
 	{#if !consent}
 		<button use:toggleEmbeddedContent>
-			<img src={GdprBanner} alt="YouTube GDPR Consent Banner." />
+			<enhanced:img
+				src="./GDPR-YouTube-Playlist.png"
+				class="gdpr-banner"
+				sizes="(min-width: 1080px) 1080px, 100vw"
+				alt="YouTube GDPR Consent Banner."
+			/>
 		</button>
 		<noscript><p class="noscript-notice">JavaScript is required to play this content.</p></noscript>
 	{:else}
@@ -88,8 +92,9 @@
 		margin: 0;
 	}
 
-	img {
+	.gdpr-banner {
 		width: 100%;
+		height: auto;
 		padding: 0;
 		margin: 0;
 	}
