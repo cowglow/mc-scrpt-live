@@ -68,5 +68,8 @@
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/cowglow/mc-scrpt-live.git"
+	},
+	"dependencies": {
+		"@fontsource/atkinson-hyperlegible": "^5.3.1"
 	}
 }
