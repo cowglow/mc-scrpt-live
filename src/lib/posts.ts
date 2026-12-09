@@ -27,7 +27,8 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
 		const value = line
 			.slice(index + 1)
 			.trim()
-			.replace(/^["']|["']$/g, "");
+			// Unwrap only values fully enclosed in matching quotes, so `say "Bass"` keeps its closing quote
+			.replace(/^(["'])(.*)\1$/, "$2");
 		meta[key] = value;
 	}
 	return { meta, body: match[2] };
