@@ -144,6 +144,8 @@
 
 	.event-name .p-location {
 		color: red;
+		/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */
+		font-size: 1.25rem;
 	}
 
 	.event-link {

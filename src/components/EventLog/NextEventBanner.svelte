@@ -277,6 +277,8 @@
 
 	a {
 		color: white;
+		/* 24px counts as large text in WCAG, where white on red (3.99:1) passes */
+		font-size: 1.25rem;
 		text-align: right;
 		text-decoration: underline;
 	}
