@@ -36,8 +36,9 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
 export function getPosts(): Post[] {
 	return Object.entries(files)
 		.map(([path, raw]) => {
-			const slug = path.split("/").pop()!.replace(/\.md$/, "");
 			const { meta, body } = parseFrontmatter(raw);
+			// An optional `slug:` in the frontmatter sets the URL, so a post can be renamed without breaking its link
+			const slug = meta.slug || path.split("/").pop()!.replace(/\.md$/, "");
 			return {
 				slug,
 				title: meta.title ?? slug,
