@@ -18,7 +18,7 @@
 		aria-label={labelPrevious}
 		aria-selected="false"
 	>
-		<img src="/images/expand-less.svg" alt="" role="presentation" />
+		<img src="/images/expand-less.svg" alt="" role="presentation" width="24" height="24" />
 	</button>
 	<button
 		role="tab"
@@ -27,7 +27,7 @@
 		aria-label={labelNext}
 		aria-selected="false"
 	>
-		<img src="/images/expand-more.svg" alt="" role="presentation" />
+		<img src="/images/expand-more.svg" alt="" role="presentation" width="24" height="24" />
 	</button>
 </div>
 

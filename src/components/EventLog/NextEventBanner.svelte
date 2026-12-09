@@ -88,7 +88,7 @@
 						{@const venue = verifyVenue(event.venue)}
 						{@const icsContent = createICSContent([event])}
 						{@const icsUrl = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`}
-						<div class="slide-item" aria-hidden={i !== eventIndex}>
+						<div class="slide-item" inert={i !== eventIndex}>
 							<div class="title">
 								<h2>{bannerTitle}: <span>{formattedEventDate(new Date(event.date))}</span></h2>
 							</div>
@@ -104,14 +104,14 @@
 										href={venue}
 										rel="noreferrer nofollow"
 										target="map-link"
-										aria-label={googleMapLink}
+										aria-label="{event.venue} – {googleMapLink}"
 									>
 										{event.venue}
 									</a>
 								{:else}
 									<span>{event.venue}</span>
 								{/if}
-								<a href={icsUrl} download="{event.name}.ics" aria-label={eventLink}>
+								<a href={icsUrl} download="{event.name}.ics">
 									{eventLink}
 								</a>
 							</div>
@@ -293,33 +293,37 @@
 	.dots {
 		display: flex;
 		justify-content: center;
-		gap: 0.5rem;
-		padding: 0.5rem 0 0;
+		padding: 0;
 	}
 
+	/* 24×24 touch target, the visible dot is drawn by ::before */
 	.dot {
-		width: 0.5rem;
-		height: 0.5rem;
+		width: 1.5rem;
+		height: 1.5rem;
+		border: none;
 		border-radius: 50%;
-		border: 1.5px solid white;
 		background: transparent;
 		padding: 0;
 		cursor: pointer;
-		position: relative;
+		display: grid;
+		place-items: center;
 	}
 
 	.dot::before {
 		content: "";
-		position: absolute;
-		inset: -0.75rem;
+		width: 0.5rem;
+		height: 0.5rem;
+		box-sizing: border-box;
+		border-radius: 50%;
+		border: 1.5px solid white;
 	}
 
-	.dot.active {
+	.dot.active::before {
 		background: white;
 	}
 
 	.dot:focus-visible {
 		outline: 2px solid white;
-		outline-offset: 4px;
+		outline-offset: -4px;
 	}
 </style>

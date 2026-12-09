@@ -9,6 +9,10 @@
 </script>
 
 <svelte:head>
+	<meta
+		name="description"
+		content="MC SCRPT – Drum and Bass MC from Nürnberg. Upcoming shows, videos and music."
+	/>
 	<meta property="og:title" content="MC SCRPT | Drum and Bass MC" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://mc.scrpt.live" />
