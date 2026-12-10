@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getPost, getPosts, parseFrontmatter } from "$lib/posts";
+import { getPost, getPosts, parseFrontmatter } from "#lib/posts";
 
 describe("parseFrontmatter()", () => {
 	test("splits frontmatter from the body", () => {

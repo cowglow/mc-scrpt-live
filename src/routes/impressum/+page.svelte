@@ -4,8 +4,8 @@
 		YOUTUBE_LOCALSTORAGE_KEY,
 		EVENT_LOCALSTORAGE_KEY,
 		EVENT_LOG_LAST_UPDATE_KEY
-	} from "$lib/constants";
-	import translations from "$stores/i18n-store";
+	} from "#lib/constants";
+	import translations from "#stores/i18n-store";
 
 	$: t = $translations;
 

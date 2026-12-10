@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { buildEvent } from "$lib/build-event";
+import { buildEvent } from "#lib/build-event";
 import type { EventShow } from "../app";
 
 const show: EventShow = {

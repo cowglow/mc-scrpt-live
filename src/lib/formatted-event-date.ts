@@ -1,5 +1,5 @@
-import { SHOW_TIMEZONE } from "$lib/constants";
-import { getShowYear } from "$lib/show-year";
+import { SHOW_TIMEZONE } from "#lib/constants";
+import { getShowYear } from "#lib/show-year";
 
 export default function formattedEventDate(
 	date: Date,

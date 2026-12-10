@@ -1,7 +1,7 @@
 <script lang="ts">
-	import translations, { locale, setLocale } from "$stores/i18n-store";
-	import SocialMedia from "$components/SocialMedia/Menu.svelte";
-	import { footerYear } from "$lib/footer-year";
+	import translations, { locale, setLocale } from "#stores/i18n-store";
+	import SocialMedia from "#components/SocialMedia/Menu.svelte";
+	import { footerYear } from "#lib/footer-year";
 
 	$: description = $translations["footer.message"];
 	$: subscribe = $translations["footer.subscribe"];

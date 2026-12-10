@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { ANCHOR_AUDIO, ANCHOR_EVENTS, ANCHOR_VIDEOS, DOWNLOAD_ROUTE } from "$lib/constants";
-	import DrBass from "$components/DrBass.svelte";
-	import translations from "$stores/i18n-store";
+	import { ANCHOR_AUDIO, ANCHOR_EVENTS, ANCHOR_VIDEOS, DOWNLOAD_ROUTE } from "#lib/constants";
+	import DrBass from "#components/DrBass.svelte";
+	import translations from "#stores/i18n-store";
 
 	let isOpen = $state(false);
 	let toggleButton = $state<HTMLButtonElement | null>(null);

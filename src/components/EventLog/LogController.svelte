@@ -1,5 +1,5 @@
 <script lang="ts">
-	import translations from "$stores/i18n-store";
+	import translations from "#stores/i18n-store";
 
 	export let stepForward: () => void;
 	export let stepBackward: () => void;

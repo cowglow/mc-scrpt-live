@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { ANCHOR_AUDIO, ANCHOR_EVENTS, ANCHOR_VIDEOS } from "$lib/constants";
-	import MediaPlayer from "$components/MediaPlayer/MediaPlayer.svelte";
-	import SoundCloudPlayer from "$components/SoundCloudPlayer/SoundCloudPlayer.svelte";
-	import EventLog from "$components/EventLog/EventLog.svelte";
+	import { ANCHOR_AUDIO, ANCHOR_EVENTS, ANCHOR_VIDEOS } from "#lib/constants";
+	import MediaPlayer from "#components/MediaPlayer/MediaPlayer.svelte";
+	import SoundCloudPlayer from "#components/SoundCloudPlayer/SoundCloudPlayer.svelte";
+	import EventLog from "#components/EventLog/EventLog.svelte";
 
 	export let data;
 	const { upcomingShows, previousShows } = data;

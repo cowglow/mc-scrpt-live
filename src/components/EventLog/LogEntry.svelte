@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formattedEventLinkString } from "$lib/formatted-event-link-string";
-	import { verifyVenue } from "$lib/verify-venue";
-	import { SHOW_TIMEZONE } from "$lib/constants";
+	import { formattedEventLinkString } from "#lib/formatted-event-link-string";
+	import { verifyVenue } from "#lib/verify-venue";
+	import { SHOW_TIMEZONE } from "#lib/constants";
 
 	export let name = "";
 	export let date: Date | string = new Date();

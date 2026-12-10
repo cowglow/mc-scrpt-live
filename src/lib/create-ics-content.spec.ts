@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createICSContent } from "$lib/create-ics-content";
+import { createICSContent } from "#lib/create-ics-content";
 import type { EventShow } from "../app";
 
 const show: EventShow = {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from "svelte";
-	import SectionLabel from "$components/Layout/SectionLabel.svelte";
-	import { YOUTUBE_LOCALSTORAGE_KEY } from "$lib/constants";
+	import SectionLabel from "#components/Layout/SectionLabel.svelte";
+	import { YOUTUBE_LOCALSTORAGE_KEY } from "#lib/constants";
 
 	let consent = false;
 

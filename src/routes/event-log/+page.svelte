@@ -1,7 +1,7 @@
 <script lang="ts">
-	import LogList from "$components/EventLog/LogList.svelte";
-	import SectionLabel from "$components/Layout/SectionLabel.svelte";
-	import { getShowYear } from "$lib/show-year";
+	import LogList from "#components/EventLog/LogList.svelte";
+	import SectionLabel from "#components/Layout/SectionLabel.svelte";
+	import { getShowYear } from "#lib/show-year";
 
 	let { data } = $props();
 

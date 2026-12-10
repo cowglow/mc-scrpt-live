@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { getPost, getPosts } from "$lib/posts";
+import { getPost, getPosts } from "#lib/posts";
 import type { EntryGenerator, PageLoad } from "./$types";
 
 export const prerender = true;

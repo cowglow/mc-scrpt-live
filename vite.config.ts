@@ -14,13 +14,6 @@ export default defineConfig({
 		// SvelteKit 3 reads its configuration from here; svelte.config.js is no longer supported
 		sveltekit({
 			preprocess: vitePreprocess(),
-			// Deprecated in SvelteKit 3 in favor of subpath imports, but still supported
-			alias: {
-				$components: "./src/components/*",
-				$data: "./src/data/*",
-				$lib: "./src/lib/*",
-				$stores: "./src/stores/*"
-			},
 			adapter: adapter({
 				pages: "build",
 				assets: "build",

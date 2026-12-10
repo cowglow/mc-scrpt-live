@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { PostSummary } from "$lib/posts";
+	import type { PostSummary } from "#lib/posts";
 
 	export let posts: PostSummary[] = [];
 </script>

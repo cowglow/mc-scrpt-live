@@ -1,4 +1,4 @@
-import previousShows from "$data/previous-shows.json";
+import previousShows from "#data/previous-shows.json";
 
 export const prerender = true;
 

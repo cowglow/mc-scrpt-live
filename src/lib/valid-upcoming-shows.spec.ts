@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { validUpcomingShows } from "$lib/valid-upcoming-shows";
+import { validUpcomingShows } from "#lib/valid-upcoming-shows";
 import type { EventShow } from "../app";
 
 describe("Test Valid Upcoming Shows Utility Function", () => {

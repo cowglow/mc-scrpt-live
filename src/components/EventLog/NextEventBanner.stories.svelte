@@ -3,7 +3,7 @@
 	import { expect } from "storybook/test";
 	import NextEventBanner from "./NextEventBanner.svelte";
 	import { SvelteDate } from "svelte/reactivity";
-	import { verifiedVenues } from "$lib/verify-venue";
+	import { verifiedVenues } from "#lib/verify-venue";
 
 	const showFarAway = {
 		name: "Sound Journey Vol. 4",

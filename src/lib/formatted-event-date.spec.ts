@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
-import formattedEventDate from "$lib/formatted-event-date";
-import { getShowYear } from "$lib/show-year";
+import formattedEventDate from "#lib/formatted-event-date";
+import { getShowYear } from "#lib/show-year";
 
 const originalTZ = process.env.TZ;
 

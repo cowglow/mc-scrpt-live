@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Branding from "$components/Branding.svelte";
-	import NavBar from "$components/Navigation/NavBar.svelte";
+	import Branding from "#components/Branding.svelte";
+	import NavBar from "#components/Navigation/NavBar.svelte";
 	import { afterNavigate } from "$app/navigation";
 
 	let clampHeader = false;

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getUpcomingShow } from "$lib/get-upcoming-show";
+import { getUpcomingShow } from "#lib/get-upcoming-show";
 
 describe("Test Get Upcoming Show Utility Function", () => {
 	test("getUpcomingShow should return an array of upcoming shows", () => {

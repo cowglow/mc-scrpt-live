@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { formatDate } from "$lib/format-date";
+import { formatDate } from "#lib/format-date";
 
 describe("Test Format Date Utility Function", () => {
 	test("formatDate() returns iCalendar-formatted datetime string", () => {

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import CountDown from "$components/CountDown.svelte";
-	import translations from "$stores/i18n-store";
+	import CountDown from "#components/CountDown.svelte";
+	import translations from "#stores/i18n-store";
 	import type { EventShow } from "../../app";
-	import { getUpcomingShow } from "$lib/get-upcoming-show";
-	import formattedEventDate from "$lib/formatted-event-date.js";
-	import { verifyVenue } from "$lib/verify-venue";
-	import { createICSContent } from "$lib/create-ics-content";
+	import { getUpcomingShow } from "#lib/get-upcoming-show";
+	import formattedEventDate from "#lib/formatted-event-date";
+	import { verifyVenue } from "#lib/verify-venue";
+	import { createICSContent } from "#lib/create-ics-content";
 
 	let { data = [] as EventShow[], screenWidth = 0 } = $props();
 	const nextShow = $derived(getUpcomingShow(data));

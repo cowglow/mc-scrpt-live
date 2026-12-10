@@ -1,7 +1,7 @@
 import { tick } from "svelte";
 import { derived, writable } from "svelte/store";
-import languages from "$lib/i18n/languages";
-import { LANGUAGE_LOCALSTORAGE_KEY } from "$lib/constants";
+import languages from "#lib/i18n/languages";
+import { LANGUAGE_LOCALSTORAGE_KEY } from "#lib/constants";
 
 type i18nStores = [locale: Languages, languages: typeof languages];
 

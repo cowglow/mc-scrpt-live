@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
-	import { getTimeDifference } from "$lib/get-time-difference";
-	import translations from "$stores/i18n-store";
+	import { getTimeDifference } from "#lib/get-time-difference";
+	import translations from "#stores/i18n-store";
 
 	$: days = $translations["nextEvent.banner.date.days"];
 	$: hours = $translations["nextEvent.banner.date.hours"];

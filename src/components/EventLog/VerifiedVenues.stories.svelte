@@ -2,7 +2,7 @@
 	import { defineMeta } from "@storybook/svelte";
 	import { expect, within } from "storybook/test";
 	import LogEntry from "./LogEntry.svelte";
-	import { verifiedVenues, type VerifiedVenue } from "$lib/verify-venue";
+	import { verifiedVenues, type VerifiedVenue } from "#lib/verify-venue";
 
 	const recognizedVenues = Object.keys(verifiedVenues) as VerifiedVenue[];
 

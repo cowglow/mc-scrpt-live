@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/sveltekit";
-import { isLanguage, locale } from "$stores/i18n-store";
+import { isLanguage, locale } from "#stores/i18n-store";
 import Surface from "./Surface.svelte";
 import "../static/styles.css";
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Post } from "$lib/posts";
+	import type { Post } from "#lib/posts";
 	// Self-hosted, latin subset only (covers German umlauts), loaded on post pages only
 	import "@fontsource/atkinson-hyperlegible/latin-400.css";
 	import "@fontsource/atkinson-hyperlegible/latin-400-italic.css";

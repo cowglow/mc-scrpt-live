@@ -1,4 +1,4 @@
-import { formatDate } from "$lib/format-date";
+import { formatDate } from "#lib/format-date";
 import type { EventShow } from "../app";
 
 export function buildEvent(show: EventShow): string {

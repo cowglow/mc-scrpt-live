@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PostArticle from "$components/Journal/PostArticle.svelte";
+	import PostArticle from "#components/Journal/PostArticle.svelte";
 	import type { PageData } from "./$types";
 
 	export let data: PageData;

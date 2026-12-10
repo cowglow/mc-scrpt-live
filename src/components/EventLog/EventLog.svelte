@@ -7,13 +7,13 @@
 		EVENT_CONTENT_MAX_PER_PAGE,
 		EVENT_LOCALSTORAGE_KEY,
 		JSON_PATH
-	} from "$lib/constants";
-	import { dataLoader } from "$lib/data-loader";
-	import { paginateContent } from "$lib/paginate-content";
-	import translations from "$stores/i18n-store";
-	import { validUpcomingShows } from "$lib/valid-upcoming-shows";
+	} from "#lib/constants";
+	import { dataLoader } from "#lib/data-loader";
+	import { paginateContent } from "#lib/paginate-content";
+	import translations from "#stores/i18n-store";
+	import { validUpcomingShows } from "#lib/valid-upcoming-shows";
 	import { innerWidth } from "svelte/reactivity/window";
-	import LogEntry from "$components/EventLog/LogEntry.svelte";
+	import LogEntry from "#components/EventLog/LogEntry.svelte";
 	import type { EventShow } from "../../app";
 
 	$: eventLogTitle = $translations["events.header.title"];

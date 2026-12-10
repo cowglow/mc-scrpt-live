@@ -53,12 +53,14 @@ The GAS endpoint is also in `http-request/google-apps-script.http` for manual te
 
 ### Path aliases
 
-Defined in the `sveltekit({...})` plugin options in `vite.config.ts` (SvelteKit 3 no longer reads `svelte.config.js`). The `alias` option is deprecated in SvelteKit 3 in favor of subpath imports, so the build prints a `config_option_deprecated_alias` notice:
+Subpath imports, defined in the `imports` field of `package.json` (SvelteKit 3 removed `$lib`, and its `alias` option is deprecated):
 
-- `$lib` → `src/lib/*`
-- `$components` → `src/components/*`
-- `$data` → `src/data/*`
-- `$stores` → `src/stores/*`
+- `#lib/*` → `src/lib/*.ts`
+- `#stores/*` → `src/stores/*.ts`
+- `#components/*` → `src/components/*` (import with the `.svelte` extension)
+- `#data/*` → `src/data/*` (import with the `.json` extension)
+
+`#lib` and `#stores` imports leave off the `.ts` extension, because the mapping adds it. Files inside `src/lib` that aren't `.ts` (like the i18n JSON) are imported with relative paths.
 
 ### i18n
 

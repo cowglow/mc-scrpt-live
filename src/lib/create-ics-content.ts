@@ -1,4 +1,4 @@
-import { buildEvent } from "$lib/build-event";
+import { buildEvent } from "#lib/build-event";
 import type { EventShow } from "../app";
 
 export const ICAL_HEAD = [

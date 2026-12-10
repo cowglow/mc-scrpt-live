@@ -4,6 +4,12 @@
 	"version": "0.1.1",
 	"private": true,
 	"type": "module",
+	"imports": {
+		"#components/*": "./src/components/*",
+		"#data/*": "./src/data/*",
+		"#lib/*": "./src/lib/*.ts",
+		"#stores/*": "./src/stores/*.ts"
+	},
 	"scripts": {
 		"dev": "vite dev --port 3000 --host",
 		"dev:docker": "docker compose run --service-ports svelte-kit bash",

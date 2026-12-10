@@ -1,7 +1,7 @@
-import upcomingShows from "$data/upcoming-shows.json";
-import previousShows from "$data/previous-shows-trimmed.json";
+import upcomingShows from "#data/upcoming-shows.json";
+import previousShows from "#data/previous-shows-trimmed.json";
 import type { EventShow } from "../../app";
-import { createICSContent } from "$lib/create-ics-content";
+import { createICSContent } from "#lib/create-ics-content";
 
 export const prerender = true;
 
