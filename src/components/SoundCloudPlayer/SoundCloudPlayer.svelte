@@ -54,7 +54,7 @@
 <div id="soundcloud-player">
 	<SectionLabel description="MC Scrpt Playlist" title="SoundCloud" />
 	{#if !consent}
-		<button use:toggleEmbeddedContent>
+		<button use:toggleEmbeddedContent aria-label="Accept and load the SoundCloud playlist">
 			<enhanced:img
 				src="./GDPR-Soundcloud-Playlist.png"
 				class="gdpr-banner"

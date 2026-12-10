@@ -27,7 +27,7 @@
 	<SectionLabel title="YouTube Playlist" description="#MCSCRPT" />
 
 	{#if !consent}
-		<button use:toggleEmbeddedContent>
+		<button use:toggleEmbeddedContent aria-label="Accept and load the YouTube playlist">
 			<enhanced:img
 				src="./GDPR-YouTube-Playlist.png"
 				class="gdpr-banner"
