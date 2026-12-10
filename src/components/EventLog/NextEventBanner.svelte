@@ -275,6 +275,12 @@
 		color: #ffffff;
 	}
 
+	/* Unverified venues have no map link, so their name needs the same large-text size */
+	.info span {
+		color: white;
+		font-size: 1.25rem;
+	}
+
 	a {
 		color: white;
 		/* 24px counts as large text in WCAG, where white on red (3.99:1) passes */
