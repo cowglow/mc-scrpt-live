@@ -40,6 +40,11 @@
 		max-width: 70ch;
 	}
 
+	/* The global link style is white for the black sections; posts sit on white, so links use the text color */
+	.post-body :global(a) {
+		color: inherit;
+	}
+
 	.post-body :global(img) {
 		max-width: 100%;
 		height: auto;

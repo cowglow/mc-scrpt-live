@@ -5,6 +5,8 @@
 	const { Story } = defineMeta({
 		title: "Components/Layout/SectionLabel",
 		component: SectionLabel,
+		// Sits in the white <main> on the site
+		globals: { backgrounds: { value: "light" } },
 		tags: ["autodocs"],
 		argTypes: {
 			title: { control: "text" },

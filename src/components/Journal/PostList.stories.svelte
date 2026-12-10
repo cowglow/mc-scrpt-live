@@ -6,6 +6,8 @@
 	const { Story } = defineMeta({
 		title: "Components/Journal/PostList",
 		component: PostList,
+		// Sits in the white <main> on the site
+		globals: { backgrounds: { value: "light" } },
 		parameters: { layout: "padded" },
 		tags: ["autodocs"]
 	});
