@@ -5,9 +5,15 @@ import { self } from "$app/service-worker";
 // Cache name changes on every build — old caches are wiped automatically on deploy
 const CACHE = `mc-scrpt-${version}`;
 
+// Large files in static/downloads (sample packs, EPK; about 94 MB) are never cached: precaching
+// them made every visitor download them all on the first visit and again after each deploy
+const DOWNLOADS = "downloads/";
+
 // Hashed immutable assets from the build + static files. The paths are relative
 // (`_app/immutable/...`); cache.addAll resolves them against this worker's URL at the site root
-const ASSETS = [...immutable, ...assets].map(({ path }) => path);
+const ASSETS = [...immutable, ...assets]
+	.map(({ path }) => path)
+	.filter((path) => !path.startsWith(DOWNLOADS));
 
 // True when replacing an existing SW (i.e. this is an update, not a first install)
 let isUpdate = false;
@@ -47,6 +53,8 @@ self.addEventListener("fetch", (event) => {
 
 	const url = new URL(event.request.url);
 	if (url.origin !== self.location.origin) return;
+	// Let the browser fetch downloads directly, so they're neither cached nor streamed through the worker
+	if (url.pathname.startsWith(`/${DOWNLOADS}`)) return;
 
 	event.respondWith(
 		(async () => {
