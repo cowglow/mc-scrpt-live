@@ -9,13 +9,15 @@ export interface Post {
 	html: string;
 }
 
+export type PostSummary = Pick<Post, "slug" | "title" | "date" | "summary">;
+
 const files = import.meta.glob("/src/posts/*.md", {
 	query: "?raw",
 	import: "default",
 	eager: true
 }) as Record<string, string>;
 
-function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
+export function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
 	const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
 	if (!match) return { meta: {}, body: raw };
 
