@@ -1,5 +1,5 @@
 <script module>
-	import { defineMeta } from "@storybook/addon-svelte-csf";
+	import { defineMeta } from "@storybook/svelte";
 	import { expect } from "storybook/test";
 	import NextEventBanner from "./NextEventBanner.svelte";
 	import { SvelteDate } from "svelte/reactivity";

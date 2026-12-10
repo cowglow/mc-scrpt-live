@@ -9,7 +9,7 @@
 		consent = window.localStorage.getItem(YOUTUBE_LOCALSTORAGE_KEY) === "true";
 	});
 
-	function toggleEmbeddedContent(node) {
+	function toggleEmbeddedContent(node: HTMLElement) {
 		const handler = () => {
 			window.localStorage.setItem(YOUTUBE_LOCALSTORAGE_KEY, "true");
 			consent = true;

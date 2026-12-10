@@ -20,7 +20,7 @@
 		consent = window.localStorage.getItem(SOUNDCLOUD_LOCALSTORAGE_KEY) === "true";
 	});
 
-	function toggleEmbeddedContent(node) {
+	function toggleEmbeddedContent(node: HTMLElement) {
 		const handler = () => {
 			window.localStorage.setItem(SOUNDCLOUD_LOCALSTORAGE_KEY, "true");
 			consent = true;
@@ -44,10 +44,8 @@
 		show_teaser: true
 	};
 
-	const query = Object.keys(params)
-		.map((param) => {
-			return `${encodeURIComponent(param)}=${encodeURIComponent(params[param])}`;
-		})
+	const query = Object.entries(params)
+		.map(([param, value]) => `${encodeURIComponent(param)}=${encodeURIComponent(value)}`)
 		.join("&");
 </script>
 

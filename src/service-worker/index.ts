@@ -1,15 +1,13 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference lib="webworker" />
-
-import { build, files, version } from "$service-worker";
-
-declare const self: ServiceWorkerGlobalScope;
+import { version } from "$app/env";
+import { assets, immutable } from "$app/manifest";
+import { self } from "$app/service-worker";
 
 // Cache name changes on every build — old caches are wiped automatically on deploy
 const CACHE = `mc-scrpt-${version}`;
 
-// Hashed immutable assets from the build + static files
-const ASSETS = [...build, ...files];
+// Hashed immutable assets from the build + static files. The paths are relative
+// (`_app/immutable/...`); cache.addAll resolves them against this worker's URL at the site root
+const ASSETS = [...immutable, ...assets].map(({ path }) => path);
 
 // True when replacing an existing SW (i.e. this is an update, not a first install)
 let isUpdate = false;

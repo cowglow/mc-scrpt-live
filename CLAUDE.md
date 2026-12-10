@@ -53,7 +53,7 @@ The GAS endpoint is also in `http-request/google-apps-script.http` for manual te
 
 ### Path aliases
 
-Defined in `svelte.config.js`:
+Defined in the `sveltekit({...})` plugin options in `vite.config.ts` (SvelteKit 3 no longer reads `svelte.config.js`). The `alias` option is deprecated in SvelteKit 3 in favor of subpath imports, so the build prints a `config_option_deprecated_alias` notice:
 
 - `$lib` → `src/lib/*`
 - `$components` → `src/components/*`
