@@ -28,7 +28,7 @@
 	const { Story } = defineMeta({
 		title: "Components/EventLog/Verified Venues",
 		component: LogEntry,
-		parameters: { layout: "fullview" }
+		parameters: { layout: "fullscreen" }
 	});
 </script>
 

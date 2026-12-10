@@ -5,7 +5,7 @@
 	const { Story } = defineMeta({
 		title: "Components/EventLog/LogEntry",
 		component: LogEntry,
-		parameters: { layout: "fullview" },
+		parameters: { layout: "fullscreen" },
 		tags: ["autodocs"],
 		argTypes: {
 			name: { control: "text" },

@@ -6,7 +6,7 @@
 	const { Story } = defineMeta({
 		title: "Components/Journal/PostList",
 		component: PostList,
-		parameters: { layout: "fullview" },
+		parameters: { layout: "padded" },
 		tags: ["autodocs"]
 	});
 </script>

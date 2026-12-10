@@ -26,7 +26,7 @@
 	const { Story } = defineMeta({
 		title: "Components/Journal/PostArticle",
 		component: PostArticle,
-		parameters: { layout: "fullview" },
+		parameters: { layout: "padded" },
 		tags: ["autodocs"]
 	});
 </script>
