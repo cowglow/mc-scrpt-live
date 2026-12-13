@@ -49,7 +49,8 @@ a:visited {
 
 /* The underline grows from right to left on hover. It is a background, because a real underline can't
    be animated in width and this one also follows links that wrap */
-a {
+a,
+button.text-link {
 	background-image: linear-gradient(currentColor, currentColor);
 	background-repeat: no-repeat;
 	background-position: right bottom;
@@ -58,18 +59,22 @@ a {
 }
 
 a:hover,
-a:focus-visible {
+a:focus-visible,
+button.text-link:hover,
+button.text-link:focus-visible {
 	background-size: 100% 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	a {
+	a,
+	button.text-link {
 		transition: none;
 	}
 }
 
-/* Links that contain an image or logo instead of text */
-a.no-underline {
+/* Links that contain an image or logo instead of text, or look like a button */
+a.no-underline,
+a.button {
 	background-image: none;
 }
 
@@ -94,6 +99,18 @@ a:active {
 	/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */
 	font-size: 1.25rem;
 	text-decoration: none;
+}
+
+/* A button that looks like a link */
+button.text-link {
+	padding: 0;
+	border: none;
+	background-color: transparent;
+	font-family: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	text-align: inherit;
+	cursor: pointer;
 }
 
 /* Filled for the main action, outlined (.secondary) for the others */

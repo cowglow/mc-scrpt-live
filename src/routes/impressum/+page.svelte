@@ -5,6 +5,7 @@
 		EVENT_LOCALSTORAGE_KEY,
 		EVENT_LOG_LAST_UPDATE_KEY
 	} from "#lib/constants";
+	import Button from "#components/Button.svelte";
 	import translations from "#stores/i18n-store";
 
 	$: t = $translations;
@@ -42,9 +43,9 @@
 		{t["impressum.eventLog.description"]}
 		{t["impressum.eventLog.expiry"]}
 	</p>
-	<button class="button secondary" on:click={() => removeLocalStorageItem(EVENT_LOCALSTORAGE_KEY)}>
+	<Button variant="secondary" onclick={() => removeLocalStorageItem(EVENT_LOCALSTORAGE_KEY)}>
 		{t["impressum.eventLog.reset"]}
-	</button>
+	</Button>
 
 	<h2>{t["impressum.youtube.title"]}</h2>
 	<p>
@@ -60,12 +61,9 @@
 		</a>.
 		{t["impressum.youtube.analytics"]}
 	</p>
-	<button
-		class="button secondary"
-		on:click={() => removeLocalStorageItem(YOUTUBE_LOCALSTORAGE_KEY)}
-	>
+	<Button variant="secondary" onclick={() => removeLocalStorageItem(YOUTUBE_LOCALSTORAGE_KEY)}>
 		{t["impressum.youtube.reset"]}
-	</button>
+	</Button>
 
 	<h2>{t["impressum.soundcloud.title"]}</h2>
 	<p>
@@ -81,16 +79,15 @@
 		</a>.
 		{t["impressum.soundcloud.analytics"]}
 	</p>
-	<button
-		class="button secondary"
-		on:click={() => removeLocalStorageItem(SOUNDCLOUD_LOCALSTORAGE_KEY)}
-	>
+	<Button variant="secondary" onclick={() => removeLocalStorageItem(SOUNDCLOUD_LOCALSTORAGE_KEY)}>
 		{t["impressum.soundcloud.reset"]}
-	</button>
+	</Button>
 
-	<button class="button reset-all" on:click={() => removeAllLocalStorageItems()}>
-		{t["impressum.reset.all"]}
-	</button>
+	<div class="reset-all">
+		<Button onclick={() => removeAllLocalStorageItems()}>
+			{t["impressum.reset.all"]}
+		</Button>
+	</div>
 
 	<h2>{t["impressum.hosting.title"]}</h2>
 	<p>
@@ -135,7 +132,6 @@
 
 	/* On its own line, because it covers all sections above */
 	.reset-all {
-		display: flex;
 		margin-top: 2rem;
 	}
 </style>

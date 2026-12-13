@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Button from "#components/Button.svelte";
 	import { formatFileSize } from "#lib/format-file-size";
 	import translations, { locale } from "#stores/i18n-store";
 
@@ -55,12 +56,12 @@
 			<p>{t["download.pressKit.bio.live"]}</p>
 		</div>
 		<div class="actions">
-			<a class="button no-underline" href={data.pressKit.href} download>
+			<Button href={data.pressKit.href} download="">
 				{t["download.pressKit.cta"]}
-			</a>
-			<button class="button secondary" onclick={openPresentation}>
+			</Button>
+			<Button variant="secondary" onclick={openPresentation}>
 				{t["download.presentation.open"]}
-			</button>
+			</Button>
 		</div>
 		<p class="details">
 			{t["download.pressKit.contents"]} · ZIP · {formatFileSize(data.pressKit.bytes, $locale)}
@@ -84,14 +85,13 @@
 									{pack.samples} WAV · ZIP · {formatFileSize(pack.bytes, $locale)}
 								</p>
 							</div>
-							<a
-								class="button no-underline"
+							<Button
 								href={pack.href}
-								download
+								download=""
 								aria-label="{t['download.soundPacks.cta']}: {title}, {artist.name}"
 							>
 								{t["download.soundPacks.cta"]}
-							</a>
+							</Button>
 						</li>
 					{/each}
 				</ul>
@@ -144,9 +144,9 @@
 		<div class="consent-notice">
 			<p>{t["download.presentation.notice"]}</p>
 			<div class="actions">
-				<button class="button" onclick={() => (presentationLoaded = true)}>
+				<Button onclick={() => (presentationLoaded = true)}>
 					{t["download.presentation.load"]}
-				</button>
+				</Button>
 				<a class="text-link" href={CANVA_LINK} target="_blank" rel="noreferrer nofollow"
 					>{t["download.presentation.external"]}</a
 				>
@@ -197,8 +197,8 @@
 		margin: 1.25rem 0 0.5rem;
 	}
 
-	dialog .button:hover,
-	dialog .button:focus-visible {
+	dialog :global(.button:hover),
+	dialog :global(.button:focus-visible) {
 		border-color: white;
 		outline-color: white;
 	}
