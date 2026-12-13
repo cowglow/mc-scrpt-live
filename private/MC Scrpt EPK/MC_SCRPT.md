@@ -22,12 +22,11 @@ Having earned his place within established crews like Monsters of Jungle and Boo
 - DJ ZINC [2020]
 - MC FAVA [2017]
 
-Full Event LOG AVAILABLE online https://mc.scrpt.live/
+Full event log available online: https://mc.scrpt.live/
 
 ## CONTACT INFO
 
 ✉️ COWGLOW@GMAIL.COM
-📞 +49 157 812 71185
 Instagram: @mc.scrpt
 
 ### PHOTO CREDITS:
