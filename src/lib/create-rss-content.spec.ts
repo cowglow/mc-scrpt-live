@@ -8,7 +8,7 @@ const post: Post = {
 	date: "2026-11-06",
 	summary: "Short & sweet",
 	draft: false,
-	html: '<p>Hi &amp; bye <a href="/download">a</a> <a href="https://example.com">b</a> <img src="/x.png"></p>'
+	html: "<p>Full post text</p>"
 };
 
 function parse(posts: Post[]) {
@@ -27,11 +27,10 @@ describe("createRssContent()", () => {
 		expect(item.querySelector("pubDate")?.textContent).toBe("Fri, 06 Nov 2026 12:00:00 GMT");
 	});
 
-	test("includes the full post and makes only root-relative URLs absolute", () => {
-		const content = parse([post]).getElementsByTagName("content:encoded")[0].textContent;
-		expect(content).toBe(
-			'<p>Hi &amp; bye <a href="https://mc.scrpt.live/download">a</a> <a href="https://example.com">b</a> <img src="https://mc.scrpt.live/x.png"></p>'
-		);
+	test("leaves out the post content", () => {
+		const xml = createRssContent([post]);
+		expect(xml).not.toContain("content:encoded");
+		expect(xml).not.toContain("Full post text");
 	});
 
 	test("leaves out a missing date and summary", () => {
