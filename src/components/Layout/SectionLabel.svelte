@@ -14,7 +14,7 @@
 		font-weight: 500;
 		font-size: 2.0625rem;
 		line-height: 1.42;
-		margin: var(--side-padding) auto 0;
+		margin: var(--side-padding) 0 0;
 		padding: 0;
 	}
 

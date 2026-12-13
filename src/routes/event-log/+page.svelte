@@ -20,9 +20,7 @@
 
 <div class="wrapper">
 	<h1 class="sr-only">{$translations["events.header.title"]}</h1>
-	<div style="text-align: right">
-		<SectionLabel title={yearRange()} level={2} />
-	</div>
+	<SectionLabel title={yearRange()} level={2} />
 	<section class="events">
 		<LogList data={data.shows} />
 	</section>
