@@ -33,7 +33,7 @@
 			Philip Saa<br />
 			Junglist MC<br />
 			Meckenhausen C8<br />
-			Hilpoltstein<br />
+			91161 Hilpoltstein<br />
 			E-mail: <a href="mailto:cowglow@gmail.com" class="text-link">cowglow@gmail.com</a>
 		</p>
 	</address>
