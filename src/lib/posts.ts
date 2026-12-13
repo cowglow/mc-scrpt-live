@@ -2,6 +2,8 @@ import { marked } from "marked";
 
 export interface Post {
 	slug: string;
+	/** An earlier address of the post, which redirects to the current one */
+	oldSlug?: string;
 	title: string;
 	date: string;
 	summary: string;
@@ -40,10 +42,11 @@ export function getPosts(): Post[] {
 	return Object.entries(files)
 		.map(([path, raw]) => {
 			const { meta, body } = parseFrontmatter(raw);
-			// An optional `slug:` in the frontmatter sets the URL, so a post can be renamed without breaking its link
-			const slug = meta.slug || path.split("/").pop()!.replace(/\.md$/, "");
+			// The date-based file name is the URL
+			const slug = path.split("/").pop()!.replace(/\.md$/, "");
 			return {
 				slug,
+				oldSlug: meta.oldSlug || undefined,
 				title: meta.title ?? slug,
 				date: meta.date ?? "",
 				summary: meta.summary ?? "",

@@ -22,7 +22,7 @@ function createItem(post: Post): string {
 		"<item>",
 		`<title>${escapeXml(post.title)}</title>`,
 		`<link>${url}</link>`,
-		// Readers identify posts by this URL, so changing a published slug makes the post show up as new
+		// Readers identify posts by this URL, so renaming a published file makes the post show up as new
 		`<guid isPermaLink="true">${url}</guid>`,
 		...(post.date ? [`<pubDate>${pubDate(post.date)}</pubDate>`] : []),
 		...(post.summary ? [`<description>${escapeXml(post.summary)}</description>`] : []),

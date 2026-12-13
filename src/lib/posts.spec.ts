@@ -55,6 +55,12 @@ describe("getPosts()", () => {
 		}
 	});
 
+	test("uses the date-based file name as the URL", () => {
+		for (const post of posts) {
+			expect(post.slug.startsWith(post.date)).toBe(true);
+		}
+	});
+
 	test("getPost() finds a post by slug and returns undefined otherwise", () => {
 		expect(getPost(posts[0].slug)).toEqual(posts[0]);
 		expect(getPost("does-not-exist")).toBeUndefined();
