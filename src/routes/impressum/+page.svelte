@@ -130,11 +130,11 @@
 	}
 
 	.reset-all {
-		font-size: 1.2rem;
 		padding: 7px 30px;
 	}
 
 	button {
+		font-family: inherit;
 		cursor: pointer;
 	}
 

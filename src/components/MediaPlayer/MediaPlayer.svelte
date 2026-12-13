@@ -23,7 +23,7 @@
 	}
 </script>
 
-<div id="media-player">
+<div id="youtube-player">
 	<SectionLabel title="YouTube Playlist" description="#MCSCRPT" />
 
 	{#if !consent}
@@ -50,7 +50,7 @@
 </div>
 
 <style>
-	#media-player {
+	#youtube-player {
 		overflow: hidden;
 		position: relative;
 		width: 100%;

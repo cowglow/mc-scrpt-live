@@ -22,11 +22,6 @@
 <a class="text-link" href="/journal/rss.xml" data-sveltekit-reload>RSS feed</a>
 
 <style>
-	/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */
-	.text-link {
-		font-size: 1.25rem;
-	}
-
 	ul {
 		list-style: none;
 		padding: 0;

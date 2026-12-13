@@ -1,12 +1,11 @@
 <script lang="ts">
 	import Branding from "#components/Branding.svelte";
 	import NavBar from "#components/Navigation/NavBar.svelte";
-	import { afterNavigate } from "$app/navigation";
+	import { page } from "$app/state";
 
-	let clampHeader = false;
-	afterNavigate(() => {
-		clampHeader = window.location.pathname !== "/";
-	});
+	// Derived from the route so the header already has its final height when SvelteKit scrolls to an
+	// anchor. Resizing it in afterNavigate moved the sections after the scroll
+	const clampHeader = $derived(page.url.pathname !== "/");
 </script>
 
 <header class={clampHeader ? "clipHeader" : ""}>

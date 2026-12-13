@@ -20,11 +20,6 @@
 </article>
 
 <style>
-	/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */
-	.text-link {
-		font-size: 1.25rem;
-	}
-
 	time {
 		display: block;
 		font-size: 0.85rem;

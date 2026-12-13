@@ -1,13 +1,14 @@
 <script lang="ts">
 	export let title = "Section Label";
 	export let description: string | undefined = undefined;
+	export let level: 2 | 3 = 3;
 </script>
 
-<h3>{title}</h3>
+<svelte:element this={`h${level}`} class="section-label-title">{title}</svelte:element>
 {#if description}<div class="section-label-desc">{description}</div>{/if}
 
 <style>
-	h3 {
+	.section-label-title {
 		font-family: var(--font-heading), sans-serif;
 		font-style: normal;
 		font-weight: 500;

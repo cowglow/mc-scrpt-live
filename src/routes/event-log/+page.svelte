@@ -2,6 +2,7 @@
 	import LogList from "#components/EventLog/LogList.svelte";
 	import SectionLabel from "#components/Layout/SectionLabel.svelte";
 	import { getShowYear } from "#lib/show-year";
+	import translations from "#stores/i18n-store";
 
 	let { data } = $props();
 
@@ -13,9 +14,14 @@
 	});
 </script>
 
+<svelte:head>
+	<title>MC.SCRPT.LIVE | Event Log</title>
+</svelte:head>
+
 <div class="wrapper">
+	<h1 class="sr-only">{$translations["events.header.title"]}</h1>
 	<div style="text-align: right">
-		<SectionLabel title={yearRange()} />
+		<SectionLabel title={yearRange()} level={2} />
 	</div>
 	<section class="events">
 		<LogList data={data.shows} />

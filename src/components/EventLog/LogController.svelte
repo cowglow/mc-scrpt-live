@@ -10,23 +10,11 @@
 	$: labelNext = $translations["pagination.next"];
 </script>
 
-<div role="tablist" class="wrapper">
-	<button
-		role="tab"
-		on:click={stepBackward}
-		disabled={stepBackwardDisabled}
-		aria-label={labelPrevious}
-		aria-selected="false"
-	>
+<div class="wrapper">
+	<button on:click={stepBackward} disabled={stepBackwardDisabled} aria-label={labelPrevious}>
 		<img src="/images/expand-less.svg" alt="" role="presentation" width="24" height="24" />
 	</button>
-	<button
-		role="tab"
-		on:click={stepForward}
-		disabled={stepForwardDisabled}
-		aria-label={labelNext}
-		aria-selected="false"
-	>
+	<button on:click={stepForward} disabled={stepForwardDisabled} aria-label={labelNext}>
 		<img src="/images/expand-more.svg" alt="" role="presentation" width="24" height="24" />
 	</button>
 </div>

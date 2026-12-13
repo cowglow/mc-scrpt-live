@@ -174,7 +174,6 @@
 
 	.presentation-btn {
 		cursor: pointer;
-		font-size: inherit;
 		font-family: inherit;
 	}
 

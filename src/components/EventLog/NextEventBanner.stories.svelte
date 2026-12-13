@@ -73,6 +73,22 @@
 		],
 		screenWidth: 1024
 	}}
+	play={async ({ canvasElement, userEvent }) => {
+		const [backward, forward] = canvasElement.querySelectorAll(".arrow");
+
+		// Arrows only show when there is an event in their direction
+		await expect(backward).not.toBeVisible();
+		await expect(forward).toBeVisible();
+
+		await userEvent.click(forward);
+		await expect(backward).toBeVisible();
+		await expect(forward).not.toBeVisible();
+		await expect(backward).toHaveFocus();
+
+		await userEvent.click(backward);
+		await expect(backward).not.toBeVisible();
+		await expect(forward).toHaveFocus();
+	}}
 />
 
 <Story

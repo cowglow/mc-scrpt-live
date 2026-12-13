@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from "svelte";
 	import CountDown from "#components/CountDown.svelte";
 	import translations from "#stores/i18n-store";
 	import type { EventShow } from "../../app";
@@ -21,6 +22,18 @@
 	function changeEventIndex(action: "forward" | "backward" = "forward") {
 		if (action === "backward" && canGoBackwards) eventIndex--;
 		if (action === "forward" && canGoForwards) eventIndex++;
+	}
+
+	// An arrow disappears when there is nothing further in its direction. Keep keyboard focus in the
+	// banner by moving it to the other arrow
+	let backwardButton = $state<HTMLButtonElement | null>(null);
+	let forwardButton = $state<HTMLButtonElement | null>(null);
+
+	async function handleArrow(action: "forward" | "backward") {
+		changeEventIndex(action);
+		await tick();
+		if (action === "forward" && !canGoForwards) backwardButton?.focus();
+		if (action === "backward" && !canGoBackwards) forwardButton?.focus();
 	}
 
 	const hasMultipleEvents = $derived(nextShow.length > 1);
@@ -65,8 +78,12 @@
 
 <section class="wrapper" aria-label={bannerTitle}>
 	{#if hasMultipleEvents}
-		<button class="arrow" onclick={() => changeEventIndex("backward")} disabled={!canGoBackwards}
-			>&lt;</button
+		<button
+			bind:this={backwardButton}
+			class="arrow"
+			class:unavailable={!canGoBackwards}
+			onclick={() => handleArrow("backward")}
+			aria-label={$translations["nextEvent.banner.previous"]}>&lt;</button
 		>
 	{/if}
 
@@ -76,7 +93,7 @@
 			ontouchstart={handleTouchStart}
 			ontouchmove={handleTouchMove}
 			ontouchend={handleTouchEnd}
-			role="banner"
+			role="group"
 		>
 			<div class="slide-container">
 				<div
@@ -137,8 +154,12 @@
 	{/if}
 
 	{#if hasMultipleEvents}
-		<button class="arrow" onclick={() => changeEventIndex("forward")} disabled={!canGoForwards}
-			>&gt;</button
+		<button
+			bind:this={forwardButton}
+			class="arrow"
+			class:unavailable={!canGoForwards}
+			onclick={() => handleArrow("forward")}
+			aria-label={$translations["nextEvent.banner.next"]}>&gt;</button
 		>
 	{/if}
 </section>
@@ -176,10 +197,9 @@
 		border-color: var(--active);
 	}
 
-	button[disabled] {
-		border-color: var(--secondary);
-		color: var(--primary);
-		cursor: unset;
+	/* Hidden rather than removed, so the banner doesn't shift sideways between events */
+	.arrow.unavailable {
+		visibility: hidden;
 	}
 
 	#next-event-banner {
