@@ -36,7 +36,7 @@ Event data originates from a **Google Apps Script (GAS) spreadsheet**. The sync 
 - `previous-shows.json` — all past events
 - `previous-shows-trimmed.json` — last 6 past events (used on homepage)
 
-These JSON files are committed to the repo. At build time, `src/routes/+page.ts` imports them directly — no API call at runtime. The sync runs automatically every Thursday at 5 AM UTC via `sync-schedule.yml`, which commits updated JSON and redeploys.
+These JSON files are committed to the repo. At build time, `src/routes/+page.server.ts` imports them directly — no API call at runtime. The sync runs automatically every Thursday at 5 AM UTC via `sync-schedule.yml`, which commits updated JSON and redeploys.
 
 For the `sync` script, you need a `.env` file with:
 

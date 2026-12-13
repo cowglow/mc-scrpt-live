@@ -16,6 +16,8 @@
 <Story
 	name="First Page"
 	args={{
+		currentPage: 1,
+		pageCount: 16,
 		stepBackwardDisabled: true,
 		stepForwardDisabled: false,
 		stepBackward: () => {},
@@ -26,6 +28,8 @@
 <Story
 	name="Middle Page"
 	args={{
+		currentPage: 8,
+		pageCount: 16,
 		stepBackwardDisabled: false,
 		stepForwardDisabled: false,
 		stepBackward: () => {},
@@ -36,6 +40,8 @@
 <Story
 	name="Last Page"
 	args={{
+		currentPage: 16,
+		pageCount: 16,
 		stepBackwardDisabled: false,
 		stepForwardDisabled: true,
 		stepBackward: () => {},

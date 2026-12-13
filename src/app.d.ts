@@ -23,11 +23,4 @@ type EventShow = {
 	link: string;
 };
 
-type PaginatedShows = {
-	currentPage: number;
-	previousPage: boolean;
-	nextPage: boolean;
-	shows: Partial<EventShow>[];
-};
-
-export { PageData, EventShow, PaginatedShows };
+export { PageData, EventShow };

@@ -5,7 +5,7 @@
 	import EventLog from "#components/EventLog/EventLog.svelte";
 
 	export let data;
-	const { upcomingShows, previousShows } = data;
+	const { upcomingShows, previousShows, previousShowsTotal } = data;
 </script>
 
 <svelte:head>
@@ -21,7 +21,7 @@
 </svelte:head>
 
 <section class="events" id={ANCHOR_EVENTS}>
-	<EventLog {upcomingShows} {previousShows} />
+	<EventLog {upcomingShows} {previousShows} {previousShowsTotal} />
 </section>
 
 <section class="videos" id={ANCHOR_VIDEOS}>

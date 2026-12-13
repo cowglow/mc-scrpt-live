@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { derived, readable, writable } from "svelte/store";
 	import LogController from "./LogController.svelte";
 	import NextEventBanner from "./NextEventBanner.svelte";
 	import {
@@ -16,31 +15,60 @@
 	import LogEntry from "#components/EventLog/LogEntry.svelte";
 	import type { EventShow } from "../../app";
 
-	$: eventLogTitle = $translations["events.header.title"];
-	$: eventLogDescription = $translations["events.header.description"];
+	interface Props {
+		upcomingShows?: EventShow[];
+		/** The most recent shows, enough for the first page */
+		previousShows?: EventShow[];
+		/** Number of previous shows overall; the rest is loaded when paging forward */
+		previousShowsTotal?: number;
+	}
 
-	export let upcomingShows: EventShow[] = [];
-	export let previousShows: EventShow[] = [];
+	let {
+		upcomingShows = [],
+		previousShows = [],
+		previousShowsTotal = previousShows.length
+	}: Props = $props();
 
-	let initialLoadPending = writable(true);
+	let allShows = $state.raw<EventShow[] | null>(null);
+	let page = $state(EVENT_CONTENT_DEFAULT_PAGE);
+	let isLoading = $state(false);
+	let loadFailed = $state(false);
 
-	let showsStore = writable(previousShows);
-	let currentPage = writable(EVENT_CONTENT_DEFAULT_PAGE);
-	let maxPerPage = readable(EVENT_CONTENT_MAX_PER_PAGE);
-	let eventsStore = derived([showsStore, currentPage, maxPerPage], paginateContent);
+	const log = $derived(
+		paginateContent(
+			allShows ?? previousShows,
+			page,
+			EVENT_CONTENT_MAX_PER_PAGE,
+			allShows?.length ?? previousShowsTotal
+		)
+	);
+	const hasUpcomingShows = $derived(validUpcomingShows(upcomingShows));
 
-	const hasUpcomingShows = validUpcomingShows(upcomingShows);
+	// The cached list is outdated once a sync has added shows
+	function matchesThisPage(shows: EventShow[]) {
+		return shows.length === previousShowsTotal && shows[0]?.date === previousShows[0]?.date;
+	}
 
 	function stepBackward() {
-		$currentPage--;
+		page = log.currentPage - 1;
 	}
 
 	async function stepForward() {
-		if ($initialLoadPending) {
-			$showsStore = await dataLoader(JSON_PATH, EVENT_LOCALSTORAGE_KEY);
-			$initialLoadPending = false;
+		if (isLoading) return;
+		if (!allShows && previousShows.length < previousShowsTotal) {
+			isLoading = true;
+			const shows = await dataLoader<EventShow[]>(
+				JSON_PATH,
+				EVENT_LOCALSTORAGE_KEY,
+				undefined,
+				matchesThisPage
+			);
+			isLoading = false;
+			loadFailed = !shows;
+			if (!shows) return;
+			allShows = shows;
 		}
-		$currentPage++;
+		page = log.currentPage + 1;
 	}
 </script>
 
@@ -48,25 +76,32 @@
 	<NextEventBanner data={upcomingShows} screenWidth={innerWidth.current} />
 {/if}
 <div class="wrapper">
-	<h2 class="p-name">{eventLogTitle}</h2>
-	<p class="event-log-description">{eventLogDescription}</p>
-	{#if $eventsStore.shows.length > 0}
-		<div class="event-log h-feed">
-			{#each $eventsStore.shows as event (event.date)}
+	<h2 class="p-name">{$translations["events.header.title"]}</h2>
+	<p class="event-log-description">{$translations["events.header.description"]}</p>
+	{#if log.items.length > 0}
+		<!-- Keeps the height of a full page, so the buttons stay in place on a shorter last page -->
+		<div
+			class="event-log h-feed"
+			style:min-height={log.pageCount > 1 ? `${EVENT_CONTENT_MAX_PER_PAGE * 5}em` : undefined}
+		>
+			{#each log.items as event (event.date)}
 				<LogEntry {...event} />
 			{/each}
 		</div>
 	{:else}
 		<p>{$translations["events.noEvents"]}</p>
 	{/if}
-	<LogController
-		{...{
-			stepBackwardDisabled: !$eventsStore.previousPage,
-			stepForwardDisabled: !$eventsStore.nextPage,
-			stepForward,
-			stepBackward
-		}}
-	/>
+	{#if log.pageCount > 1}
+		<LogController
+			currentPage={log.currentPage}
+			pageCount={log.pageCount}
+			stepBackwardDisabled={!log.hasPrevious}
+			stepForwardDisabled={!log.hasNext}
+			{stepForward}
+			{stepBackward}
+		/>
+	{/if}
+	<p class="load-error" role="alert">{loadFailed ? $translations["events.loadError"] : ""}</p>
 	<a class="all-events-link" href="/event-log">{$translations["events.all.cta"]}</a>
 </div>
 
@@ -94,6 +129,12 @@
 		font-weight: normal;
 		text-align: left;
 		padding: 0 var(--side-padding);
+	}
+
+	.load-error {
+		margin: 0;
+		text-align: center;
+		font-size: 1.2rem;
 	}
 
 	.all-events-link {
