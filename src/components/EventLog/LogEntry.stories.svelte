@@ -1,5 +1,6 @@
 <script module>
 	import { defineMeta } from "@storybook/svelte";
+	import { expect } from "storybook/test";
 	import LogEntry from "./LogEntry.svelte";
 
 	const { Story } = defineMeta({
@@ -33,6 +34,10 @@
 		date: new Date("2026-07-20T20:00:00"),
 		venue: "Stadtpark Nürnberg",
 		link: "https://facebook.com/events/987654321"
+	}}
+	play={async ({ canvasElement }) => {
+		// The icon for phones and the text link for desktop, also when the venue isn't verified
+		await expect(canvasElement.querySelectorAll("a.u-url")).toHaveLength(2);
 	}}
 />
 

@@ -69,14 +69,12 @@
 			>
 				<img alt="" src="/images/event-link-icon.svg" role="presentation" />
 			</a>
-			{#if verifiedVenueLink}
-				<div class="show-desktop event-link-desktop">
-					<img alt="" src="/images/event-link-icon.svg" role="presentation" />
-					<a class="u-url" href={link} rel="noreferrer nofollow" target="event-link">
-						{eventUrl}
-					</a>
-				</div>
-			{/if}
+			<div class="show-desktop event-link-desktop">
+				<img alt="" src="/images/event-link-icon.svg" role="presentation" />
+				<a class="u-url" href={link} rel="noreferrer nofollow" target="event-link">
+					{eventUrl}
+				</a>
+			</div>
 		{/if}
 	</div>
 	<div class="flex-it event-time show-desktop">
