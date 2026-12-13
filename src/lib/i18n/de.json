@@ -33,7 +33,7 @@
 	"pagination.previous": "Vorherige Seite",
 	"pagination.next": "Nächste Seite",
 	"pagination.status": "Seite {current} von {total}",
-	"impressum.legal.heading": "Angaben gemäß § 5 TMG",
+	"impressum.legal.heading": "Angaben gemäß § 5 DDG",
 	"impressum.eventLog.title": "Veranstaltungsprotokoll",
 	"impressum.eventLog.description": "Bitte beachte, dass diese Website die Kalenderevents im Browser-Speicher ablegt. Dies dient dazu, unnötige Serveranfragen zu vermeiden.",
 	"impressum.eventLog.expiry": "Die Daten werden dauerhaft gespeichert oder bis du den Cache leerst. Die Gültigkeit der Daten beträgt 1 Woche – danach wird eine neue Anfrage an den Server gesendet.",
