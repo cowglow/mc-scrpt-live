@@ -10,7 +10,7 @@
 		globals: { backgrounds: { value: "light" } },
 		tags: ["autodocs"],
 		argTypes: {
-			variant: { control: "select", options: ["primary", "secondary", "link"] },
+			variant: { control: "select", options: ["primary", "secondary", "link", "inline"] },
 			href: { control: "text" }
 		}
 	});
@@ -44,6 +44,23 @@
 	}}
 >
 	Reset stored event data
+</Story>
+
+<!-- For dark areas like the footer, where it takes the color of the text around it -->
+<Story
+	name="Inline"
+	args={{ variant: "inline" }}
+	globals={{ backgrounds: { value: "dark" } }}
+	play={async ({ canvas }) => {
+		const button = canvas.getByRole("button");
+		await expect(getComputedStyle(button).color).toBe("rgb(255, 255, 255)");
+	}}
+>
+	{#snippet template(args)}
+		<p style="margin: 0; color: white">
+			Deutsch <Button {...args}>Switch to English</Button>
+		</p>
+	{/snippet}
 </Story>
 
 <!-- Links on the left, buttons on the right: each pair has to look the same -->

@@ -79,16 +79,19 @@ a.button {
 }
 
 /* Links in running text with the same color as that text stay underlined, so they can be recognized */
-a.inline-link {
+a.inline-link,
+button.inline-link {
 	background-image: none;
 	text-decoration: underline;
 }
 
-a:hover {
+a:hover,
+button.inline-link:hover {
 	color: red;
 }
 
-a:active {
+a:active,
+button.inline-link:active {
 	color: var(--active);
 }
 
@@ -102,7 +105,8 @@ a:active {
 }
 
 /* A button that looks like a link */
-button.text-link {
+button.text-link,
+button.inline-link {
 	padding: 0;
 	border: none;
 	background-color: transparent;
@@ -111,6 +115,11 @@ button.text-link {
 	line-height: inherit;
 	text-align: inherit;
 	cursor: pointer;
+}
+
+:where(button.inline-link) {
+	color: inherit;
+	font-size: inherit;
 }
 
 /* Filled for the main action, outlined (.secondary) for the others */

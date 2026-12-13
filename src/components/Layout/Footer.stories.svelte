@@ -20,12 +20,12 @@
 		const toggle = within(canvasElement).getByRole("button");
 		const stored = localStorage.getItem(LANGUAGE_LOCALSTORAGE_KEY);
 		try {
-			await expect(toggle).toHaveTextContent(/Deutsch\s+Switch to English/);
+			await expect(toggle).toHaveTextContent("Switch to English");
 			await userEvent.click(toggle);
-			await expect(toggle).toHaveTextContent(/English\s+Auf Deutsch umschalten/);
+			await expect(toggle).toHaveTextContent("Auf Deutsch umschalten");
 			await expect(document.documentElement).toHaveAttribute("lang", "en");
 			await userEvent.click(toggle);
-			await expect(toggle).toHaveTextContent(/Deutsch\s+Switch to English/);
+			await expect(toggle).toHaveTextContent("Switch to English");
 		} finally {
 			locale.set("de");
 			document.documentElement.lang = "de";

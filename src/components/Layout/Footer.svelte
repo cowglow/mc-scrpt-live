@@ -1,5 +1,6 @@
 <script lang="ts">
 	import translations, { locale, setLocale } from "#stores/i18n-store";
+	import Button from "#components/Button.svelte";
 	import SocialMedia from "#components/SocialMedia/Menu.svelte";
 	import { footerYear } from "#lib/footer-year";
 
@@ -41,7 +42,7 @@
 					>COWGLOW</a
 				>. {rights}
 			</p>
-			<button class="language-toggle" on:click={() => setLocale(otherLocale)}>
+			<div class="language">
 				<svg
 					class="language-icon"
 					aria-hidden="true"
@@ -66,8 +67,10 @@
 				</svg>
 				<span>{currentLanguage}</span>
 				<!-- Written in the other language, for visitors who can't read the current one -->
-				<span class="switch" lang={otherLocale}>{switchLanguage}</span>
-			</button>
+				<Button variant="inline" lang={otherLocale} onclick={() => setLocale(otherLocale)}>
+					{switchLanguage}
+				</Button>
+			</div>
 		</div>
 	</div>
 </footer>
@@ -115,27 +118,17 @@
 		gap: 1rem;
 	}
 
-	.language-toggle {
+	.language {
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		min-height: 44px;
 		/* Stays on the right when it wraps below the copyright line */
 		margin-left: auto;
-		padding: 0;
-		background: none;
-		border: none;
-		color: inherit;
-		font: inherit;
-		cursor: pointer;
 	}
 
-	.language-toggle:hover {
-		color: red;
-	}
-
-	.switch {
-		text-decoration: underline;
+	/* Easy to hit with a finger */
+	.language :global(button) {
+		min-height: 44px;
 	}
 
 	.language-icon {
