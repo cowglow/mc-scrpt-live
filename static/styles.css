@@ -44,17 +44,47 @@ body {
 a,
 a:visited {
 	color: white;
+	text-decoration: none;
+}
+
+/* The underline grows from right to left on hover. It is a background, because a real underline can't
+   be animated in width and this one also follows links that wrap */
+a {
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: right bottom;
+	background-size: 0 2px;
+	transition: background-size 250ms ease-out;
+}
+
+a:hover,
+a:focus-visible {
+	background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a {
+		transition: none;
+	}
+}
+
+/* Links that contain an image or logo instead of text */
+a.no-underline {
+	background-image: none;
+}
+
+/* Links in running text with the same color as that text stay underlined, so they can be recognized */
+a.inline-link {
+	background-image: none;
 	text-decoration: underline;
 }
 
 a:hover {
 	color: red;
-	text-decoration: none;
 }
 
 a:active {
 	color: var(--active);
-	text-decoration: none;
 }
 
 .text-link,
@@ -64,10 +94,6 @@ a:active {
 	/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */
 	font-size: 1.25rem;
 	text-decoration: none;
-}
-
-.text-link:hover {
-	text-decoration: underline;
 }
 
 .noscript-notice {

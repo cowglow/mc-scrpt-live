@@ -2,7 +2,12 @@
 	export let platform;
 </script>
 
-<a class="icon" href={platform.url} rel="noreferrer nofollow" target="mc-scrpt-social-media">
+<a
+	class="icon no-underline"
+	href={platform.url}
+	rel="noreferrer nofollow"
+	target="mc-scrpt-social-media"
+>
 	<slot />
 </a>
 

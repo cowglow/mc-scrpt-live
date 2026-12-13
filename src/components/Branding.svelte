@@ -4,10 +4,10 @@
 
 {#if pageTitle}
 	<h1 class="brand-heading">
-		<a id="brand" href="/">MC SCRPT</a>
+		<a id="brand" class="no-underline" href="/">MC SCRPT</a>
 	</h1>
 {:else}
-	<a id="brand" href="/">MC SCRPT</a>
+	<a id="brand" class="no-underline" href="/">MC SCRPT</a>
 {/if}
 
 <style>

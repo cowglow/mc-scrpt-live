@@ -1,4 +1,5 @@
 <a
+	class="no-underline"
 	href="https://monstersofjungle.de"
 	target="_blank"
 	rel="noreferrer nofollow"

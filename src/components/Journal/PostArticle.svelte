@@ -38,6 +38,9 @@
 	/* The global link style is white for the black sections; posts sit on white, so links use the text color */
 	.post-body :global(a) {
 		color: inherit;
+		/* Same color as the text around them, so they stay underlined */
+		background-image: none;
+		text-decoration: underline;
 	}
 
 	.post-body :global(img) {

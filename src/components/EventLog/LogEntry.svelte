@@ -61,7 +61,7 @@
 	<div class="flex-it event-link">
 		{#if link}
 			<a
-				class="u-url icon-link show-mobile"
+				class="u-url icon-link show-mobile no-underline"
 				href={link}
 				rel="noreferrer nofollow"
 				target="event-link"

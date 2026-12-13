@@ -7,41 +7,44 @@
 	$: subscribe = $translations["footer.subscribe"];
 	$: subscribeGoogle = $translations["footer.subscribe.google"];
 	$: rights = $translations["footer.rights"];
-	$: langEn = $translations["footer.language.en"];
-	$: langDe = $translations["footer.language.de"];
+	$: currentLanguage = $translations["footer.language.current"];
+	$: switchLanguage = $translations["footer.language.switch"];
+	$: otherLocale = $locale === "de" ? ("en" as const) : ("de" as const);
 </script>
 
 <footer>
-	<div id="footer-description">
+	<div id="footer-content">
 		<SocialMedia />
 		<p>{description}</p>
-		<div id="footer-details">
-			<p><a class="legal-link" href="/impressum">Impressum</a></p>
-			<p>
-				<a
-					class="legal-link"
-					rel="alternative"
-					type="text/calendar"
-					href="webcal://mc.scrpt.live/calendar.ics"
-				>
+		<ul class="links">
+			<li><a href="/impressum">Impressum</a></li>
+			<li>
+				<a rel="alternate" type="text/calendar" href="webcal://mc.scrpt.live/calendar.ics">
 					{subscribe}
 				</a>
-			</p>
-			<p>
+			</li>
+			<li>
 				<a
-					class="legal-link"
-					rel="alternative"
+					rel="alternate"
 					type="text/calendar"
 					href="https://calendar.google.com/calendar/r/settings/addbyurl?url=https%3A%2F%2Fmc.scrpt.live%2Fcalendar.ics"
 					target="_blank"
 				>
 					{subscribeGoogle}
 				</a>
+			</li>
+		</ul>
+		<div class="bottom">
+			<p>
+				&copy; {footerYear()}
+				<a class="inline-link" href="https://cowglow.com" rel="noreferrer nofollow" target="_blank"
+					>COWGLOW</a
+				>. {rights}
 			</p>
-			<p class="language-toggle">
+			<button class="language-toggle" on:click={() => setLocale(otherLocale)}>
 				<svg
 					class="language-icon"
-					aria-label="Language"
+					aria-hidden="true"
 					viewBox="0 0 24 24"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
@@ -61,18 +64,11 @@
 					<path d="M3.5 7.5H20.5" stroke="currentColor" stroke-width="1.5" />
 					<path d="M3.5 16.5H20.5" stroke="currentColor" stroke-width="1.5" />
 				</svg>
-				{#if $locale !== "en"}
-					<button class="legal-link" on:click={() => setLocale("en")}>{langEn}</button>
-				{/if}
-				{#if $locale !== "de"}
-					<button class="legal-link" on:click={() => setLocale("de")}>{langDe}</button>
-				{/if}
-			</p>
+				<span>{currentLanguage}</span>
+				<!-- Written in the other language, for visitors who can't read the current one -->
+				<span class="switch" lang={otherLocale}>{switchLanguage}</span>
+			</button>
 		</div>
-		<p>
-			&copy; {footerYear()}
-			<a href="https://cowglow.com" rel="noreferrer nofolloer" target="_blank">COWGLOW</a>. {rights}
-		</p>
 	</div>
 </footer>
 
@@ -80,14 +76,8 @@
 	footer {
 		width: 100%;
 		background-color: black;
-		display: flex;
-		flex-direction: column;
 		color: white;
 		padding: var(--side-padding);
-	}
-
-	footer :global(#brand) {
-		font-size: clamp(1.8rem, 5vw, 3rem);
 	}
 
 	@media screen and (min-width: 700px) {
@@ -96,56 +86,60 @@
 		}
 	}
 
-	#footer-description {
+	/* One gap for all blocks keeps the spacing even */
+	#footer-content {
 		display: flex;
 		flex-direction: column;
-		flex-wrap: wrap-reverse;
-		justify-content: space-between;
+		gap: 2rem;
 		width: 100%;
 		max-width: 1080px;
 		margin: 0 auto;
 	}
 
-	#footer-details {
-		display: flex;
-		flex-direction: column;
-		font-style: normal;
-		font-weight: normal;
+	p,
+	.links {
+		margin: 0;
+		padding: 0;
+	}
+
+	.links {
+		list-style: none;
 		line-height: 1.5;
-		padding-bottom: var(--bottom-padding);
-
-		p {
-			margin: 0;
-		}
 	}
 
-	.legal-link {
-		text-decoration: underline;
-	}
-
-	.legal-link:hover {
-		color: red;
-		text-decoration: none;
+	.bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
 	}
 
 	.language-toggle {
-		margin-top: 16px;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		/* Stays on the right when it wraps below the copyright line */
+		margin-left: auto;
+		padding: 0;
+		background: none;
+		border: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.language-toggle:hover {
+		color: red;
+	}
+
+	.switch {
+		text-decoration: underline;
 	}
 
 	.language-icon {
 		width: 1em;
 		height: 1em;
-		vertical-align: middle;
-		margin-right: 4px;
-	}
-
-	button {
-		background: none;
-		border: none;
-		color: inherit;
-		padding: 0;
-		font-size: inherit;
-		font-family: inherit;
-		cursor: pointer;
 	}
 </style>
