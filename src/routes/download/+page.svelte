@@ -191,42 +191,6 @@
 		margin: 1.25rem 0 0.5rem;
 	}
 
-	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 44px;
-		padding: 0.25rem 1.25rem;
-		border: 2px solid var(--secondary);
-		background-color: var(--secondary);
-		color: white;
-		font: inherit;
-		font-size: 1.25rem;
-		text-align: center;
-		cursor: pointer;
-	}
-
-	.button:hover {
-		border-color: black;
-		background-color: black;
-		color: white;
-	}
-
-	.button.secondary {
-		background-color: transparent;
-		color: var(--secondary);
-	}
-
-	.button.secondary:hover {
-		background-color: black;
-		color: white;
-	}
-
-	.button:focus-visible {
-		outline: 3px solid black;
-		outline-offset: 2px;
-	}
-
 	dialog .button:hover,
 	dialog .button:focus-visible {
 		border-color: white;

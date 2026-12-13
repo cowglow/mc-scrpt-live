@@ -40,18 +40,15 @@
 	<h2>{t["impressum.eventLog.title"]}</h2>
 	<p>
 		{t["impressum.eventLog.description"]}
-		<br />
 		{t["impressum.eventLog.expiry"]}
-		<br />
-		<button class="text-link" on:click={() => removeLocalStorageItem(EVENT_LOCALSTORAGE_KEY)}>
-			{t["impressum.eventLog.reset"]}
-		</button>
 	</p>
+	<button class="button secondary" on:click={() => removeLocalStorageItem(EVENT_LOCALSTORAGE_KEY)}>
+		{t["impressum.eventLog.reset"]}
+	</button>
 
 	<h2>{t["impressum.youtube.title"]}</h2>
 	<p>
 		{t["impressum.youtube.description"]}
-		<br />
 		{t["impressum.youtube.enhanced"]}
 		<a
 			href="https://support.google.com/youtube/answer/171780"
@@ -61,18 +58,18 @@
 		>
 			Privacy Enhanced Mode
 		</a>.
-		<br />
 		{t["impressum.youtube.analytics"]}
-		<br />
-		<button class="text-link" on:click={() => removeLocalStorageItem(YOUTUBE_LOCALSTORAGE_KEY)}>
-			{t["impressum.youtube.reset"]}
-		</button>
 	</p>
+	<button
+		class="button secondary"
+		on:click={() => removeLocalStorageItem(YOUTUBE_LOCALSTORAGE_KEY)}
+	>
+		{t["impressum.youtube.reset"]}
+	</button>
 
 	<h2>{t["impressum.soundcloud.title"]}</h2>
 	<p>
 		{t["impressum.soundcloud.description"]}
-		<br />
 		{t["impressum.soundcloud.policy"]}
 		<a
 			href="https://soundcloud.com/pages/cookies"
@@ -82,15 +79,16 @@
 		>
 			Cookies policy
 		</a>.
-		<br />
 		{t["impressum.soundcloud.analytics"]}
-		<br />
-		<button class="text-link" on:click={() => removeLocalStorageItem(SOUNDCLOUD_LOCALSTORAGE_KEY)}>
-			{t["impressum.soundcloud.reset"]}
-		</button>
 	</p>
+	<button
+		class="button secondary"
+		on:click={() => removeLocalStorageItem(SOUNDCLOUD_LOCALSTORAGE_KEY)}
+	>
+		{t["impressum.soundcloud.reset"]}
+	</button>
 
-	<button class="text-link reset-all" on:click={() => removeAllLocalStorageItems()}>
+	<button class="button reset-all" on:click={() => removeAllLocalStorageItems()}>
 		{t["impressum.reset.all"]}
 	</button>
 
@@ -129,16 +127,15 @@
 		margin-bottom: var(--side-padding);
 	}
 
+	/* No single word on the last line; browsers without `pretty` even out the lines instead */
+	p {
+		text-wrap: balance;
+		text-wrap: pretty;
+	}
+
+	/* On its own line, because it covers all sections above */
 	.reset-all {
-		padding: 7px 30px;
-	}
-
-	button {
-		font-family: inherit;
-		cursor: pointer;
-	}
-
-	button:hover {
-		text-decoration: none;
+		display: flex;
+		margin-top: 2rem;
 	}
 </style>
