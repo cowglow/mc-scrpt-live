@@ -16,27 +16,35 @@ export function load() {
 	return {
 		pressKit: download("MC Scrpt EPK.zip"),
 		videoGuide: download("Video Product Guide.pdf"),
+		// Grouped by who recorded them
 		soundPacks: [
 			{
-				year: 2023,
-				mix: "dry" as const,
-				samples: 35,
 				artist: { name: "Salve Shamlic", url: "https://www.instagram.com/salveshamlic/" },
-				...download("DRY MC SCRPT - Vocal Sample Pack - 2023.zip")
+				packs: [
+					{
+						year: 2023,
+						mix: "dry" as const,
+						samples: 35,
+						...download("DRY MC SCRPT - Vocal Sample Pack - 2023.zip")
+					}
+				]
 			},
 			{
-				year: 2022,
-				mix: "dry" as const,
-				samples: 42,
 				artist: { name: "ill.i.saw", url: "https://www.instagram.com/ill_i_saw/" },
-				...download("DRY MC SCRPT - Vocal Sample Pack - 2022.zip")
-			},
-			{
-				year: 2022,
-				mix: "wet" as const,
-				samples: 50,
-				artist: { name: "ill.i.saw", url: "https://www.instagram.com/ill_i_saw/" },
-				...download("ILL.I.SAW WET MIX - Vocal Sample Pack - 2022.zip")
+				packs: [
+					{
+						year: 2022,
+						mix: "dry" as const,
+						samples: 42,
+						...download("DRY MC SCRPT - Vocal Sample Pack - 2022.zip")
+					},
+					{
+						year: 2022,
+						mix: "wet" as const,
+						samples: 50,
+						...download("ILL.I.SAW WET MIX - Vocal Sample Pack - 2022.zip")
+					}
+				]
 			}
 		]
 	};

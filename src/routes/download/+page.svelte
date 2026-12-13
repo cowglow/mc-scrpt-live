@@ -70,27 +70,33 @@
 	<section>
 		<h2>{t["download.soundPacks.title"]}</h2>
 		<p>{t["download.soundPacks.intro"]}</p>
-		<ul class="packs">
-			{#each data.soundPacks as pack (pack.href)}
-				{@const title = `${pack.year} ${pack.mix === "dry" ? "Dry Mix" : "Wet Mix"}`}
-				<li class="pack">
-					<h3>{title}</h3>
-					<p>{t[`download.soundPacks.${pack.mix}`]}</p>
-					<p>{t["download.soundPacks.recordedBy"]} {@render external(pack.artist)}</p>
-					<p class="details">
-						{pack.samples} WAV · ZIP · {formatFileSize(pack.bytes, $locale)}
-					</p>
-					<a
-						class="button no-underline"
-						href={pack.href}
-						download
-						aria-label="{t['download.soundPacks.cta']}: {title}"
-					>
-						{t["download.soundPacks.cta"]}
-					</a>
-				</li>
-			{/each}
-		</ul>
+		{#each data.soundPacks as { artist, packs } (artist.name)}
+			<div class="recordist">
+				<h3>{t["download.soundPacks.recordedBy"]} {@render external(artist)}</h3>
+				<ul class="packs">
+					{#each packs as pack (pack.href)}
+						{@const title = `${pack.year} ${pack.mix === "dry" ? "Dry Mix" : "Wet Mix"}`}
+						<li class="pack">
+							<div>
+								<h4>{title}</h4>
+								<p>{t[`download.soundPacks.${pack.mix}`]}</p>
+								<p class="details">
+									{pack.samples} WAV · ZIP · {formatFileSize(pack.bytes, $locale)}
+								</p>
+							</div>
+							<a
+								class="button no-underline"
+								href={pack.href}
+								download
+								aria-label="{t['download.soundPacks.cta']}: {title}, {artist.name}"
+							>
+								{t["download.soundPacks.cta"]}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
 		<p class="prose">{t["download.soundPacks.credit"]}</p>
 	</section>
 
@@ -156,6 +162,7 @@
 
 	h2,
 	h3,
+	h4,
 	p {
 		margin: 0;
 	}
@@ -197,30 +204,39 @@
 		outline-color: white;
 	}
 
-	.packs {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-		gap: 1rem;
+	.recordist {
 		margin: 1rem 0;
+		padding: 1rem;
+		border: 2px solid black;
+	}
+
+	.recordist .text-link {
+		font-size: inherit;
+	}
+
+	.packs {
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.pack {
 		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-		padding: 1rem;
-		border: 2px solid black;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1rem;
+		padding-top: 0.75rem;
 	}
 
-	/* Lines the buttons up at the bottom when a description takes more lines */
-	.pack .button {
-		margin-top: auto;
+	/* A fixed basis, so the buttons wrap below the text in all packs or in none */
+	.pack > div {
+		flex: 1 1 7rem;
 	}
 
-	.pack .details {
-		margin-bottom: 0.75rem;
+	.pack + .pack {
+		margin-top: 1rem;
+		border-top: 1px solid #595959;
 	}
 
 	.releases {
