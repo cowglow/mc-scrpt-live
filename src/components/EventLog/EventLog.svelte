@@ -118,17 +118,17 @@
 	h2 {
 		font-family: var(--font-heading), sans-serif;
 		font-size: 2.4rem;
-		text-align: left;
+		line-height: 1.2;
 		margin: var(--side-padding) 0 0;
-		padding: 0 var(--side-padding);
 	}
 
 	.event-log-description {
 		font-size: 1.2rem;
-		font-style: normal;
-		font-weight: normal;
-		text-align: left;
-		padding: 0 var(--side-padding);
+		line-height: 1.3;
+		max-width: 54ch;
+		margin: 0.5rem 0 var(--side-padding);
+		/* Evens out the lines, so no single word is left on the last one */
+		text-wrap: balance;
 	}
 
 	.load-error {
@@ -145,15 +145,8 @@
 	}
 
 	@media screen and (min-width: 700px) {
-		h2 {
-			text-align: center;
-			padding: 0;
-		}
-
 		.event-log-description {
-			font-size: 1.8rem;
-			text-align: center;
-			padding: 0;
+			font-size: 1.5rem;
 		}
 
 		.all-events-link {
