@@ -178,7 +178,6 @@
 	}
 
 	.prose {
-		max-width: 65ch;
 		line-height: 1.4;
 	}
 
