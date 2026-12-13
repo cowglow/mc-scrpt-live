@@ -165,7 +165,8 @@
 		display: flex;
 		align-items: center;
 		gap: 4px;
-		overflow: hidden;
+		/* Otherwise it grows with the link, which then never gets its ellipsis */
+		max-width: 100%;
 	}
 
 	.event-link-desktop a {

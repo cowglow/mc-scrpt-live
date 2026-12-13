@@ -37,6 +37,16 @@
 />
 
 <Story
+	name="Long Link"
+	args={{
+		name: "Sound Journey Vol. 3",
+		date: new Date("2026-06-15T22:00:00"),
+		venue: "Z-Bau",
+		link: "https://www.a-very-long-venue-name.example/events/sound-journey-volume-three-summer-edition"
+	}}
+/>
+
+<Story
 	name="No Link"
 	args={{
 		name: "Club Night",
