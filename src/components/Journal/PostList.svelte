@@ -18,6 +18,8 @@
 		{/each}
 	</ul>
 {/if}
+<!-- Without the reload, the client router would treat rss.xml as a post slug and show a 404 -->
+<a class="text-link" href="/journal/rss.xml" data-sveltekit-reload>RSS feed</a>
 
 <style>
 	/* 24px counts as large text in WCAG, where red on white (3.99:1) passes */

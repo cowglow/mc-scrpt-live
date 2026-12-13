@@ -39,6 +39,9 @@
 			canvas.getByRole("link", { name: 'When I "Dot", you say, "Bass"' })
 		).toHaveAttribute("href", "/journal/dotbass-2026");
 		await expect(canvas.getByText("2026-11-06")).toHaveAttribute("datetime", "2026-11-06");
+		const feed = canvas.getByRole("link", { name: "RSS feed" });
+		await expect(feed).toHaveAttribute("href", "/journal/rss.xml");
+		await expect(feed).toHaveAttribute("data-sveltekit-reload");
 	}}
 />
 
